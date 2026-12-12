@@ -190,8 +190,9 @@ function renderStatic() {
   }));
 
   const lc = document.getElementById("l-casi");
-  if (!DATA.casi.length) { lc.replaceChildren(el("div", { class: "empty" }, "Nessun caso pubblicato.")); return; }
-  lc.replaceChildren(...DATA.casi.map(c => {
+  // Le schede in evidenza e questa stessa pagina non vanno ripetute dopo un export.
+  const esclusi = new Set(["Portfolio professionale", "Vendite e Pareto clienti"]);
+  lc.replaceChildren(...DATA.casi.filter(c => !esclusi.has(c.titolo)).map(c => {
     const card = el("div", { class: "card item" });
     const h = el("h4");
     if (c.link_url && /^https:\/\//.test(c.link_url)) h.append(el("a", { href: c.link_url, rel: "noopener" }, c.titolo));

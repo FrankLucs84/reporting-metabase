@@ -206,3 +206,13 @@ h2 { font-size: 32px; letter-spacing: -.04em; scroll-margin-top: 16px; }
   .tile .value { font-size: 30px; }
   .filters button { width: 100%; }
 }
+
+.reports { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,390px),1fr)); gap: 18px; }
+.reports article { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.reports small { color: var(--link); }
+.reports p { margin: 0; color: var(--text-secondary); flex: 1; }
+.reports a { font-size: 14px; font-weight: 600; align-self: start; }
+.reports .preview { width: 100%; display: block; border-radius: 12px; overflow: hidden; background: var(--forest); color: var(--lime); text-decoration: none; }
+.preview img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; background: white; }
+.preview span { display: block; padding: 12px 16px; }
+.preview:hover span { background: var(--lime); color: var(--forest); }
