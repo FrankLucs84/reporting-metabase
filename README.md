@@ -1,4 +1,26 @@
-# Report Contoso su Metabase OSS (report as code)
+# Dashboard PMO e report Metabase
+
+[Dashboard pubblica](https://franklucs84.github.io/reporting-metabase/) · [Configurazione e aggiornamento](docs/GUIDA_PORTFOLIO.md)
+
+## Come aggiornare il portfolio
+
+Per testo, ruolo e collegamenti modifica `portfolio-site/profilo.json`. La pagina usa
+`index.html` per la struttura, `dashboard.css` per la grafica e `dashboard.js` per filtri e grafici.
+Per queste modifiche Docker non serve.
+
+Per aggiornare i dati dopo la configurazione iniziale descritta nella guida, dalla radice del progetto:
+
+1. Aggiorna le voci pubblicabili in PortfolioLab su SQL Server locale.
+2. Con Docker Desktop attivo esegui `docker compose -f docker-compose.sqlserver.yml --env-file .env up -d`.
+   Docker avvia Metabase e PostgreSQL, che conserva le configurazioni di Metabase. SQL Server resta su Windows.
+3. Esegui `py scripts/export_portfolio.py` e controlla `git diff -- portfolio-site/data.json`.
+   La data indica l'esportazione. Il sito non interroga il PC in tempo reale.
+4. Per l'anteprima esegui `py -m http.server 8000 --bind 127.0.0.1 --directory portfolio-site`
+   e apri http://127.0.0.1:8000/.
+5. Pubblica le modifiche verificate a `portfolio-site` sul ramo `main`. Il workflow Pages controlla
+   i dati, prova la dashboard a due larghezze e genera la copertina prima della pubblicazione.
+
+## Report Contoso su Metabase OSS (report as code)
 
 Porting del report Power BI "Vendite e Pareto clienti" su **Metabase Open Source**, gestito interamente da file versionati in Git.
 
