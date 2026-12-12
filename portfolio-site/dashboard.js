@@ -19,9 +19,7 @@ function setupColors() {
     colorValues = orgs;
   }
 }
-const fmtYear = s => s ? s.slice(0, 4) : "";
 const fmtPct = v => (v > 0 ? "+" : "") + (v * 100).toLocaleString("it-IT", { maximumFractionDigits: 1 }) + "%";
-const fmtNum = v => Number(v).toLocaleString("it-IT", { maximumFractionDigits: 1 });
 const fmtDate = s => s ? new Date(s + "T00:00:00").toLocaleDateString("it-IT", { year: "numeric", month: "short" }) : "–";
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
@@ -167,29 +165,6 @@ function hbar(container, items, maxItems) {
   container.append(svg);
 }
 
-function vbar(container, items) {
-  container.replaceChildren();
-  if (!items.length) { container.append(el("div", { class: "empty" }, "Nessun dato.")); return; }
-  const W = width(container), H = 220, axisH = 24, top = 20, gap = 2;
-  const m = Math.max(...items.map(d => d.value));
-  const bw = Math.min(64, (W - 16) / items.length - 12);
-  const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Ore di formazione per anno" });
-  svg.append(el("svg:line", { x1: 0, x2: W, y1: H - axisH, y2: H - axisH, stroke: css("--axis"), "stroke-width": 1 }));
-  const step = W / items.length;
-  items.forEach((d, i) => {
-    const h = Math.max(4, (H - axisH - top) * d.value / m), cx = step * i + step / 2;
-    const hit = el("svg:rect", { class: "hit", x: cx - bw / 2 - 6, y: top - 16, width: bw + 12, height: H - axisH - top + 16, fill: "transparent" });
-    const bar = el("svg:path", { class: "mark", fill: css("--series-1"),
-      d: `M${cx - bw / 2},${H - axisH - gap} V${H - axisH - h + 4} q0,-4 4,-4 H${cx + bw / 2 - 4} q4,0 4,4 V${H - axisH - gap} Z` });
-    svg.append(hit, bar,
-      el("svg:text", { x: cx, y: H - axisH - h - 6, "text-anchor": "middle", "font-size": 12, fill: css("--text-primary") }, fmtNum(d.value)),
-      el("svg:text", { x: cx, y: H - 6, "text-anchor": "middle", "font-size": 12, fill: css("--text-muted") }, d.label));
-    bindTip(hit, `${fmtNum(d.value)} ore`, d.label);
-  });
-  container.append(svg);
-}
-
-// ---- tabelle e liste ----------------------------------------------------------
 function table(id, columns, rows) {
   const t = document.getElementById(id);
   const head = el("tr");
@@ -205,33 +180,6 @@ function table(id, columns, rows) {
 }
 
 function renderStatic() {
-  const f = DATA.formazione;
-  const conOre = f.filter(x => x.ore), conPdu = f.filter(x => x.pdu);
-  document.getElementById("k-ore").textContent = fmtNum(conOre.reduce((s, x) => s + x.ore, 0));
-  document.getElementById("k-cert").textContent = f.filter(x => x.tipo === "Certificazione").length;
-  document.getElementById("k-corsi").textContent = f.filter(x => x.tipo !== "Certificazione").length;
-  document.getElementById("k-pdu").textContent = fmtNum(conPdu.reduce((s, x) => s + x.pdu, 0));
-  // Si mostra solo ciò che è documentato: niente ore o PDU a zero se non sono indicate.
-  document.getElementById("tile-ore").hidden = !conOre.length;
-  document.getElementById("tile-pdu").hidden = !conPdu.length;
-  document.getElementById("card-ore").hidden = !conOre.some(x => x.data_conseguimento);
-  const perAnno = {};
-  conOre.filter(x => x.data_conseguimento).forEach(x => { const y = x.data_conseguimento.slice(0, 4); perAnno[y] = (perAnno[y] || 0) + x.ore; });
-  vbar(document.getElementById("chart-ore"), Object.keys(perAnno).sort().map(y => ({ label: y, value: perAnno[y] })));
-  document.getElementById("sub-formazione").textContent = f.some(x => !x.data_conseguimento) ? "Dal più recente; in fondo le voci senza data." : "Dal più recente.";
-
-  const lf = document.getElementById("l-formazione");
-  const ordinata = [...f].sort((a, b) => (b.data_conseguimento || "").localeCompare(a.data_conseguimento || "") || a.titolo.localeCompare(b.titolo, "it"));
-  const datate = ordinata.filter(x => x.data_conseguimento), senza = ordinata.filter(x => !x.data_conseguimento);
-  lf.replaceChildren(...[...datate, ...senza].map(x => {
-    const item = el("div", { class: "item" });
-    const h = el("h4");
-    if (x.credenziale_url && /^https:\/\//.test(x.credenziale_url)) h.append(el("a", { href: x.credenziale_url, rel: "noopener" }, x.titolo));
-    else h.textContent = x.titolo;
-    item.append(h, el("div", { class: "meta" }, [x.tipo, x.ente, fmtYear(x.data_conseguimento), x.ore ? `${fmtNum(x.ore)} ore` : null].filter(Boolean).join(" · ")));
-    return item;
-  }));
-
   const aree = [...new Set(DATA.competenze.map(c => c.area))];
   document.getElementById("l-competenze").replaceChildren(...aree.map(a => {
     const box = el("div", { class: "area" });

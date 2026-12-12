@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard PMO</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Progetti, competenze e formazione: dashboard interattiva generata da SQL Server.">
+<meta name="description" content="Progetti, competenze e casi di analisi: dashboard interattiva generata da SQL Server.">
 <meta property="og:title" content="Dashboard PMO">
-<meta property="og:description" content="Progetti, competenze e formazione: dashboard interattiva generata da SQL Server.">
+<meta property="og:description" content="Progetti, competenze e casi di analisi: dashboard interattiva generata da SQL Server.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://franklucs84.github.io/reporting-metabase/anteprima.png">
 <meta property="og:image:width" content="1200">
@@ -17,8 +17,8 @@
 </head>
 <body>
 <nav aria-label="Dashboard">
-  <a class="brand" href="https://franklucs84.github.io/mysite/"><b>FL</b> Portfolio ↗</a>
-  <a href="#progetti">Progetti</a><a href="#formazione">Formazione</a>
+  <a class="brand" href="https://franklucs84.github.io/mysite/"><b>FL</b> Il mio sito ↗</a>
+  <a href="#progetti">Progetti</a>
   <a href="#casi">Analisi</a><a href="#architettura">Architettura</a>
 </nav>
 <div class="wrap">
@@ -26,7 +26,7 @@
     <div>
     <small>PMO / DASHBOARD</small>
     <h1 id="titolo">Dashboard PMO</h1>
-    <p id="sottotitolo">Progetti, competenze e formazione</p>
+    <p id="sottotitolo">Progetti, competenze e casi di analisi</p>
     <details><summary>Profilo professionale</summary><p class="sintesi" id="sintesi" hidden></p></details>
     <div class="links" id="links"></div>
     </div>
@@ -93,27 +93,6 @@
     <div class="table-wrap"><table id="t-progetti"></table></div>
   </details>
 
-  <h2 id="formazione">Formazione</h2>
-  <p class="section-note">Certificazioni, corsi, webinar ed eventi.</p>
-  <div class="tiles">
-    <div class="tile" id="tile-ore"><div class="value" id="k-ore">–</div><div class="label">Ore di formazione</div></div>
-    <div class="tile"><div class="value" id="k-cert">–</div><div class="label">Certificazioni</div></div>
-    <div class="tile"><div class="value" id="k-corsi">–</div><div class="label">Corsi e titoli di studio</div></div>
-    <div class="tile" id="tile-pdu"><div class="value" id="k-pdu">–</div><div class="label">PDU</div><div class="hint">Professional Development Units</div></div>
-  </div>
-  <div class="grid-2" style="margin-top:12px">
-    <div class="card" id="card-ore">
-      <h3>Ore di formazione per anno</h3>
-      <p class="sub">Tutte le attività di formazione pubblicate.</p>
-      <div class="chart" id="chart-ore"></div>
-    </div>
-    <div class="card">
-      <h3>Certificazioni e corsi</h3>
-      <p class="sub" id="sub-formazione">Dal più recente.</p>
-      <div class="list" id="l-formazione"></div>
-    </div>
-  </div>
-
   <h2 id="casi">Casi di analisi dati</h2>
   <p class="section-note">Report e dashboard realizzati, con il link al progetto.</p>
   <div class="list" id="l-casi"></div>
@@ -121,7 +100,7 @@
   <h2 id="architettura">Architettura del report</h2>
   <p class="section-note">Dal database locale alla dashboard pubblica</p>
   <div class="flow">
-    <article><small>01 / WINDOWS</small><h3>SQL Server</h3>Il database PortfolioLab conserva progetti, competenze e formazione sul PC.</article>
+    <article><small>01 / WINDOWS</small><h3>SQL Server</h3>Il database PortfolioLab conserva progetti, competenze e casi di analisi sul PC.</article>
     <article><small>02 / DOCKER</small><h3>Metabase</h3>Docker avvia Metabase per interrogare SQL Server e PostgreSQL per conservare utenti, domande e dashboard.</article>
     <article><small>03 / PYTHON</small><h3>Esportazione</h3>Lo script legge tramite Metabase solo le voci pubblicabili e crea data.json senza importi economici.</article>
     <article><small>04 / GITHUB PAGES</small><h3>Dashboard</h3>GitHub Actions pubblica le modifiche al sito. Il browser disegna i grafici dall’ultima esportazione, anche a PC spento.</article>
@@ -131,6 +110,6 @@
 </div>
 <div class="tooltip" id="tooltip" role="status"></div>
 
-<script src="dashboard.js?v=c76a15c"></script>
+<script src="dashboard.js?v=portfolio-2"></script>
 </body>
 </html>
