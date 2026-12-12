@@ -136,8 +136,6 @@
   .tooltip strong { display: block; font-size: 15px; }
   .tooltip .muted { color: var(--text-secondary); }
   header .sintesi { margin-top: 10px; max-width: 760px; color: var(--text-secondary); }
-  .areas { display: grid; gap: 14px; }
-  .area h4 { margin: 0 0 6px; font-size: 13px; color: var(--text-secondary); font-weight: 600; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--page); }
   [hidden] { display: none !important; }

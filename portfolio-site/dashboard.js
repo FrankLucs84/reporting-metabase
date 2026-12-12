@@ -180,15 +180,6 @@ function table(id, columns, rows) {
 }
 
 function renderStatic() {
-  const aree = [...new Set(DATA.competenze.map(c => c.area))];
-  document.getElementById("l-competenze").replaceChildren(...aree.map(a => {
-    const box = el("div", { class: "area" });
-    const chips = el("div", { class: "chips" });
-    DATA.competenze.filter(c => c.area === a).forEach(c => chips.append(el("span", { class: "chip" }, c.nome)));
-    box.append(el("h4", {}, a), chips);
-    return box;
-  }));
-
   const lc = document.getElementById("l-casi");
   // Le schede in evidenza e questa stessa pagina non vanno ripetute dopo un export.
   const esclusi = new Set(["Portfolio professionale", "Vendite e Pareto clienti"]);
