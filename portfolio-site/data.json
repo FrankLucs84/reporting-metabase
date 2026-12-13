@@ -268,11 +268,6 @@
       "livello": null
     },
     {
-      "nome": "Documentazione tecnico-funzionale",
-      "area": "Business Analysis",
-      "livello": null
-    },
-    {
       "nome": "Mappatura e reingegnerizzazione dei processi",
       "area": "Business Analysis",
       "livello": null
@@ -368,16 +363,6 @@
       "livello": null
     },
     {
-      "nome": "Agile e Scrum",
-      "area": "Project Management",
-      "livello": null
-    },
-    {
-      "nome": "Change control",
-      "area": "Project Management",
-      "livello": null
-    },
-    {
       "nome": "Governance di portafoglio e PMO",
       "area": "Project Management",
       "livello": null
@@ -400,11 +385,6 @@
     {
       "nome": "Stakeholder management",
       "area": "Project Management",
-      "livello": null
-    },
-    {
-      "nome": "Python",
-      "area": "Sviluppo",
       "livello": null
     }
   ],
@@ -648,22 +628,32 @@
   ],
   "casi": [
     {
+      "titolo": "Apple e Amazon a confronto con QQQ",
+      "dataset": "Apple, Amazon, QQQ",
+      "strumenti": "Python",
+      "data_pubblicazione": "2026-12-13",
+      "link_url": "https://github.com/FrankLucs84/Finance/tree/main/Information%20Ratio%20(IR)",
+      "descrizione": "Quanto si discosta il rendimento di Apple e Amazon da quello dell’ETF QQQ? Il report confronta i rendimenti cumulati e misura la variabilità dello scarto con il tracking error.",
+      "categoria": "Finanza",
+      "anteprima": "finance.png",
+      "etichette": "Python|Information Ratio|Drawdown",
+      "testo_link": "Metodo e codice Python",
+      "ordine": 1
+    },
+    {
       "titolo": "Vendite e Pareto clienti",
       "dataset": "Contoso (dati sintetici)",
       "strumenti": "SQL Server, Metabase, Power BI",
       "data_pubblicazione": "2026-10-08",
-      "link_url": "https://github.com/FrankLucs84/reporting-metabase",
-      "descrizione": "Report gestito come codice: KPI, andamento, Pareto e classificazione ABC dei clienti."
-    },
-    {
-      "titolo": "Portfolio professionale",
-      "dataset": "PortfolioLab (progetti dal CV)",
-      "strumenti": "SQL Server, Metabase, GitHub Pages",
-      "data_pubblicazione": "2026-10-08",
-      "link_url": "https://github.com/FrankLucs84/reporting-metabase",
-      "descrizione": "Questa pagina: dati in SQL Server, report in Metabase, pubblicazione automatica dei soli dati pubblicabili."
+      "link_url": "https://github.com/FrankLucs84/reporting-metabase/tree/main/report/sql/sqlserver",
+      "descrizione": "Quali clienti generano l’80% delle vendite? La curva di Pareto e la classificazione ABC mostrano quanto il fatturato dipende dai principali clienti sui dati sintetici di Contoso.",
+      "categoria": "Vendite",
+      "anteprima": "vendite.png",
+      "etichette": "SQL Server|Metabase|Analisi ABC",
+      "testo_link": "Consulta le query SQL",
+      "ordine": 2
     }
   ],
   "contiene_esempi": false,
-  "aggiornato_il": "2026-10-08"
+  "aggiornato_il": "2026-12-13"
 }

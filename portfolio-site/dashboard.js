@@ -181,18 +181,36 @@ function table(id, columns, rows) {
 
 function renderStatic() {
   const lc = document.getElementById("l-casi");
-  // Le schede in evidenza e questa stessa pagina non vanno ripetute dopo un export.
-  const esclusi = new Set(["Portfolio professionale", "Vendite e Pareto clienti"]);
-  lc.replaceChildren(...DATA.casi.filter(c => !esclusi.has(c.titolo)).map(c => {
-    const card = el("div", { class: "card item" });
-    const h = el("h4");
-    if (c.link_url && /^https:\/\//.test(c.link_url)) h.append(el("a", { href: c.link_url, rel: "noopener" }, c.titolo));
-    else h.textContent = c.titolo;
-    card.append(h);
+  const reports = document.getElementById("reports");
+  reports.replaceChildren();
+  lc.replaceChildren();
+  DATA.casi.forEach(c => {
+    const preview = /^[a-z0-9_-]+[.](png|jpg|webp)$/i.test(c.anteprima || "");
+    const card = el("article", { class: preview ? "card" : "card item" });
+    if (c.categoria) {
+      const prefix = c.ordine == null ? "" : String(c.ordine).padStart(2, "0") + " / ";
+      card.append(el("small", {}, prefix + c.categoria.toUpperCase()));
+    }
+    card.append(el(preview ? "h3" : "h4", {}, c.titolo));
     if (c.descrizione) card.append(el("p", {}, c.descrizione));
-    card.append(el("div", { class: "meta" }, `${c.strumenti} · ${c.dataset} · ${fmtDate(c.data_pubblicazione)}`));
-    return card;
-  }));
+    if (c.etichette) {
+      const chips = el("div", { class: "chips" });
+      for (const tag of c.etichette.split("|")) chips.append(el("span", { class: "chip" }, tag));
+      card.append(chips);
+    }
+    if (preview) {
+      const link = el("a", { class: "preview", href: c.anteprima });
+      link.append(el("img", { loading: "lazy", src: c.anteprima, alt: c.titolo }),
+        el("span", {}, "Ingrandisci il report ↗"));
+      card.append(link);
+    } else {
+      card.append(el("div", { class: "meta" }, [c.strumenti, c.dataset, fmtDate(c.data_pubblicazione)].join(" · ")));
+    }
+    if (c.link_url?.startsWith("https://")) {
+      card.append(el("a", { href: c.link_url, rel: "noopener" }, (c.testo_link || "Apri il report") + " ↗"));
+    }
+    (preview ? reports : lc).append(card);
+  });
 }
 
 function render() {
@@ -206,7 +224,7 @@ function render() {
   document.getElementById("k-completati").textContent = completati.length;
   document.getElementById("k-puntualita").textContent =
     misurabili.length ? Math.round(100 * puntuali.length / misurabili.length) + "%" : "–";
-  document.getElementById("tile-puntualita").hidden = !DATA.progetti.some(p => !p.date_indicative && p.data_fine_prevista && p.data_fine_effettiva);
+  document.getElementById("tile-puntualita").hidden = !DATA.progetti.some(p => p.stato === "Completato" && !p.date_indicative && p.data_fine_prevista && p.data_fine_effettiva);
   document.getElementById("grid-scostamenti").hidden = !DATA.progetti.some(p => p.scostamento_tempi_pct !== null || p.scostamento_costi_pct !== null);
   document.getElementById("sub-gantt").textContent = rows.some(p => p.date_indicative)
     ? "Dall'inizio alla fine di ogni progetto. Dove le date non sono note si usa il periodo del ruolo (date indicative); le barre a contorno sono attività in corso."
@@ -289,8 +307,8 @@ async function main() {
     render();
   });
   setupColors(); legend(); renderStatic(); render();
-  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { renderStatic(); render(); }, 150); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderStatic(); render(); });
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { render(); }, 150); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { render(); });
 }
 main().catch(err => {
   document.querySelector(".wrap").append(el("p", { class: "empty" }, "Impossibile caricare i dati (data.json)."));

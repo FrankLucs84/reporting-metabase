@@ -12,6 +12,7 @@ Poi pubblicate il file con git (vedi docs/GUIDA_PORTFOLIO.md).
 """
 
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,23 +36,27 @@ QUERIES = {
     "competenze": """
         SELECT competenza.nome, competenza.area, competenza.livello
         FROM portfolio.competenza
+        WHERE EXISTS (SELECT 1 FROM portfolio.progetto_competenza pc
+                      JOIN portfolio.progetto p ON p.progetto_id=pc.progetto_id
+                      WHERE pc.competenza_id=competenza.competenza_id AND p.pubblicabile=1)
         ORDER BY competenza.area, competenza.nome""",
     "progetto_competenze": """
         SELECT progetto.codice, competenza.nome AS competenza
         FROM portfolio.progetto_competenza
         JOIN portfolio.progetto   ON progetto.progetto_id     = progetto_competenza.progetto_id
         JOIN portfolio.competenza ON competenza.competenza_id = progetto_competenza.competenza_id
-        WHERE progetto.pubblicabile = 1""",
+        WHERE progetto.pubblicabile = 1
+        ORDER BY progetto.progetto_id, competenza.competenza_id""",
     "formazione": """
         SELECT titolo, ente, tipo, area, data_conseguimento, ore, pdu, credenziale_url
         FROM portfolio.formazione
         WHERE pubblicabile = 1
         ORDER BY CASE WHEN data_conseguimento IS NULL THEN 1 ELSE 0 END, data_conseguimento, titolo""",
     "casi": """
-        SELECT titolo, dataset, strumenti, data_pubblicazione, link_url, descrizione
-        FROM portfolio.caso_analisi
-        WHERE pubblicabile = 1
-        ORDER BY data_pubblicazione DESC""",
+        SELECT titolo, dataset, strumenti, data_pubblicazione, link_url, descrizione,
+               categoria, anteprima, etichette, testo_link, ordine
+        FROM portfolio.v_report_dashboard
+        ORDER BY COALESCE(ordine, 2147483647), data_pubblicazione DESC, titolo""",
 }
 
 
@@ -61,12 +66,14 @@ def run_query(mb, db_id, sql):
     })
     if result.get("status") != "completed":
         sys.exit(f"Query non riuscita: {result.get('error')}")
+    if result["data"].get("rows_truncated"):
+        sys.exit("Metabase ha troncato i risultati. Export annullato.")
     columns = [c["name"] for c in result["data"]["cols"]]
     rows = []
     for values in result["data"]["rows"]:
         row = {}
         for column, value in zip(columns, values):
-            if isinstance(value, str) and len(value) >= 10 and value[4] == "-" and "T" in value:
+            if column.startswith("data_") and isinstance(value, str):
                 value = value[:10]  # le date arrivano come timestamp: teniamo AAAA-MM-GG
             row[column] = value
         rows.append(row)
@@ -88,7 +95,17 @@ def main():
         f["titolo"].startswith("[Esempio]") for f in data["formazione"])
     data["aggiornato_il"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    for caso in data["casi"]:
+        image = caso["anteprima"]
+        if image and (not re.fullmatch(r"[a-zA-Z0-9_-]+[.](png|jpg|webp)", image)
+                      or not (OUTPUT.parent / image).is_file()):
+            sys.exit(f"Anteprima mancante o non valida: {image}")
+    previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+    previous.pop("aggiornato_il", None)
+    if previous != {k: v for k, v in data.items() if k != "aggiornato_il"}:
+        temp = OUTPUT.with_suffix(".json.tmp")
+        temp.write_bytes((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+        temp.replace(OUTPUT)
     print(f"Esportati {len(data['progetti'])} progetti, {len(data['formazione'])} attività di formazione, "
           f"{len(data['casi'])} casi di analisi -> {OUTPUT.relative_to(ROOT)}")
     if data["contiene_esempi"]:

@@ -25,7 +25,8 @@ DELETE FROM portfolio.progetto_competenza;
 DELETE FROM portfolio.progetto;
 DELETE FROM portfolio.competenza;
 DELETE FROM portfolio.formazione;
-DELETE FROM portfolio.caso_analisi;
+IF COL_LENGTH('portfolio.caso_analisi','mostra_dashboard') IS NULL
+    DELETE FROM portfolio.caso_analisi;
 
 -- COMPETENZE (CV, sezione "Competenze chiave") ----------------------------------
 INSERT INTO portfolio.competenza (nome, area) VALUES
@@ -141,6 +142,7 @@ INSERT INTO portfolio.formazione (titolo, ente, tipo, area, data_conseguimento, 
     (N'Laurea in Economia Aziendale',                    N'Università degli Studi di Napoli Federico II', N'Titolo di studio', N'Competenze trasversali', '2010-12-31', NULL, NULL, NULL, 1);
 
 -- CASI DI ANALISI ----------------------------------------------------------------
+IF COL_LENGTH('portfolio.caso_analisi','mostra_dashboard') IS NULL
 INSERT INTO portfolio.caso_analisi (titolo, dataset, strumenti, data_pubblicazione, link_url, descrizione, pubblicabile) VALUES
     (N'Vendite e Pareto clienti', N'Contoso (dati sintetici)', N'SQL Server, Metabase, Power BI', '2026-10-08',
      N'https://github.com/FrankLucs84/reporting-metabase',

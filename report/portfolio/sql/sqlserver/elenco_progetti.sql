@@ -11,5 +11,5 @@ SELECT v_progetto_kpi.codice,
        v_progetto_kpi.date_indicative,
        v_progetto_kpi.pubblicabile
 FROM portfolio.v_progetto_kpi
-WHERE {{approccio}} AND {{stato}} AND {{settore}}
+WHERE v_progetto_kpi.pubblicabile = 1 AND {{approccio}} AND {{stato}} AND {{settore}}
 ORDER BY v_progetto_kpi.data_inizio DESC

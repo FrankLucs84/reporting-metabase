@@ -30,6 +30,20 @@ filters:
     field: [v_progetto_kpi, settore]
 
 cards:
+  - name: In corso
+    sql: kpi_attivi.sql
+    display: scalar
+    filters: [approccio, stato, settore]
+
+  - name: Settori
+    sql: kpi_settori.sql
+    display: scalar
+    filters: [approccio, stato, settore]
+
+  - name: Report e dashboard
+    sql: report_dashboard.sql
+    display: table
+
   - name: Progetti
     sql: kpi_progetti.sql
     display: scalar
@@ -50,6 +64,14 @@ cards:
   - name: Ore di formazione
     sql: kpi_ore_formazione.sql
     display: scalar
+
+  - name: Progetti per settore
+    sql: progetti_per_settore.sql
+    display: row
+    filters: [approccio, stato, settore]
+    x: [settore]
+    y: [progetti]
+    columns: { progetti: { title: Progetti } }
 
   - name: Progetti per approccio
     sql: progetti_per_approccio.sql
@@ -109,15 +131,14 @@ cards:
 
 dashboard:
   name: Portfolio professionale
-  description: Progetti, competenze e formazione. I filtri si applicano ai progetti.
+  description: Progetti pubblicabili, competenze utilizzate e report del sito. I filtri si applicano ai progetti.
   filters: [approccio, stato, settore]
   layout:
-    - { card: Progetti,                  row: 0,  col: 0,  width: 6,  height: 3 }
-    - { card: Progetti completati,       row: 0,  col: 6,  width: 6,  height: 3 }
-    - { card: Puntualità,                row: 0,  col: 12, width: 6,  height: 3 }
-    - { card: Ore di formazione,         row: 0,  col: 18, width: 6,  height: 3 }
-    - { card: Scostamento tempi e costi, row: 3,  col: 0,  width: 16, height: 11 }
-    - { card: Progetti per approccio,    row: 3,  col: 16, width: 8,  height: 11 }
-    - { card: Competenze più usate,      row: 14, col: 0,  width: 12, height: 8 }
-    - { card: Ore di formazione per anno, row: 14, col: 12, width: 12, height: 8 }
-    - { card: Elenco progetti,           row: 22, col: 0,  width: 24, height: 7 }
+    - { card: Progetti, row: 0, col: 0, width: 6, height: 3 }
+    - { card: Progetti completati, row: 0, col: 6, width: 6, height: 3 }
+    - { card: In corso, row: 0, col: 12, width: 6, height: 3 }
+    - { card: Settori, row: 0, col: 18, width: 6, height: 3 }
+    - { card: Competenze più usate, row: 3, col: 0, width: 15, height: 9 }
+    - { card: Progetti per settore, row: 3, col: 15, width: 9, height: 9 }
+    - { card: Elenco progetti, row: 12, col: 0, width: 24, height: 8 }
+    - { card: Report e dashboard, row: 20, col: 0, width: 24, height: 5 }

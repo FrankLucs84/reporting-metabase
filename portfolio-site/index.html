@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="dashboard.css?v=report-3">
+<link rel="stylesheet" href="dashboard.css?v=pmo-4">
 </head>
 <body>
 <nav aria-label="Dashboard">
@@ -89,24 +89,7 @@
 
   <h2 id="casi">Report e dashboard</h2>
   <p class="section-note">Apri i grafici a dimensione intera o consulta il codice e il metodo di analisi.</p>
-  <div class="reports">
-    <article class="card">
-      <small>01 / FINANZA</small>
-      <h3>Apple e Amazon a confronto con QQQ</h3>
-      <p>Quanto si discosta il rendimento di Apple e Amazon da quello dell’ETF QQQ? Il report confronta i rendimenti cumulati e misura la variabilità dello scarto con il tracking error.</p>
-      <div class="chips"><span class="chip">Python</span><span class="chip">Information Ratio</span><span class="chip">Drawdown</span></div>
-      <a class="preview" href="finance.png"><img loading="lazy" src="finance.png" alt="Dashboard finanziaria con andamento e indicatori di rischio"><span>Ingrandisci il report ↗</span></a>
-      <a href="https://github.com/FrankLucs84/Finance/tree/main/Information%20Ratio%20(IR)">Metodo e codice Python ↗</a>
-    </article>
-    <article class="card">
-      <small>02 / VENDITE</small>
-      <h3>Vendite e Pareto clienti</h3>
-      <p>Quali clienti generano l’80% delle vendite? La curva di Pareto e la classificazione ABC mostrano quanto il fatturato dipende dai principali clienti sui dati sintetici di Contoso.</p>
-      <div class="chips"><span class="chip">SQL Server</span><span class="chip">Metabase</span><span class="chip">Analisi ABC</span></div>
-      <a class="preview" href="vendite.png"><img loading="lazy" src="vendite.png" alt="Dashboard Metabase delle vendite e della concentrazione dei clienti"><span>Ingrandisci il report ↗</span></a>
-      <a href="https://github.com/FrankLucs84/reporting-metabase/tree/main/report/sql/sqlserver">Consulta le query SQL ↗</a>
-    </article>
-  </div>
+  <div class="reports" id="reports"></div>
   <div class="list" id="l-casi"></div>
 
   <h2 id="architettura">Architettura del report</h2>
@@ -122,6 +105,6 @@
 </div>
 <div class="tooltip" id="tooltip" role="status"></div>
 
-<script src="dashboard.js?v=report-3"></script>
+<script src="dashboard.js?v=pmo-4"></script>
 </body>
 </html>

@@ -20,7 +20,8 @@ SITE = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().paren
 
 
 def check_dashboard(browser, url):
-    projects = json.loads((SITE / "data.json").read_text(encoding="utf-8"))["progetti"]
+    data = json.loads((SITE / "data.json").read_text(encoding="utf-8"))
+    projects = data["progetti"]
     for width in (375, 1440):
         page = browser.new_page(viewport={"width": width, "height": 900})
         errors = []
@@ -33,6 +34,14 @@ def check_dashboard(browser, url):
         assert count.inner_text() == "0", "Ricerca non funzionante"
         page.click("#f-reset")
         assert count.inner_text() == str(len(projects)), "Reset non funzionante"
+        assert not page.locator("#l-competenze").count()
+        assert page.locator("#reports article, #l-casi article").count() == len(data["casi"])
+        for case in data["casi"]:
+            assert page.get_by_role("heading", name=case["titolo"], exact=True).count() == 1
+        table = page.locator("#t-progetti")
+        assert not table.is_visible()
+        page.get_by_text("Mostra i progetti in tabella", exact=True).click()
+        assert table.is_visible() and table.locator("tbody tr").count() == len(projects)
         assert not errors, errors
         page.close()
 

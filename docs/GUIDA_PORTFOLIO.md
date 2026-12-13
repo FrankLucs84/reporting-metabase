@@ -1,5 +1,31 @@
 # Guida: il portfolio professionale, da SQL Server a LinkedIn
 
+## Dashboard PMO e sincronizzazione
+
+Dopo il caricamento iniziale dei dati, eseguire una volta in PortfolioLab lo script
+[08_dashboard_pmo.sql](../sqlserver/portfolio/08_dashboard_pmo.sql) con SSMS oppure con
+`sqlcmd -S localhost -E -C -b -f 65001 -i sqlserver/portfolio/08_dashboard_pmo.sql`.
+
+La vista `portfolio.v_report_dashboard` espone i casi con pubblicabile e mostra_dashboard entrambi a 1.
+Il portfolio resta in archivio. Per aggiungere una scheda, impostare categoria, ordine,
+etichette separate da |, testo_link e link_url HTTPS. Per una scheda illustrata indicare
+anche il nome di un file PNG, JPG o WebP già pubblicato in portfolio-site.
+Senza anteprima il caso compare in elenco. Il profilo personale resta in profilo.json.
+
+Metabase interroga SQL Server. La dashboard mostra i quattro conteggi, i settori,
+le dieci competenze più usate, i progetti e i report. Le altre domande restano nella
+raccolta. Le modifiche ai dati non richiedono un nuovo deploy delle domande.
+Per aggiornare il sito con SQL Server e Metabase attivi, dalla radice del repository:
+
+    python scripts/sync_portfolio.py --publish
+
+Il comando usa .env oppure accetta --env-file con il percorso del file Docker.
+Richiede main pulito e sincronizzato. Esporta i dati, verifica le anteprime e invia
+solo data.json se è cambiato. Senza --publish aggiorna solo il file locale.
+GitHub Actions esegue i controlli desktop e mobile prima della pubblicazione.
+Non usare 07 per aggiornare il sito: ricarica i progetti e la formazione da zero.
+
+
 Questa guida aggiunge al vostro ambiente locale un **secondo report**, dedicato al vostro profilo professionale (progetti, competenze, formazione, casi di analisi). Lo stesso report diventa una **pagina web pubblica** da collegare a LinkedIn.
 
 Prerequisito: avete completato la [guida all'uso di Metabase](GUIDA_USO_METABASE.md). SQL Server, Metabase in Docker e lo script `deploy.py` funzionano già.
@@ -77,7 +103,7 @@ Nella cartella `sqlserver/portfolio/` della repository. Eseguite i file **in ord
 | `04_utente_metabase.sql` | Dà a `metabase_ro` la **sola lettura** sullo schema `portfolio` | Una volta |
 | `05_cancella_esempi.sql` | Cancella **solo** i dati di esempio | Quando inserite i vostri dati |
 | `06_modello_inserimento.sql` | **Modello** da copiare per inserire i vostri dati | Ogni volta che aggiungete qualcosa |
-| `07_dati_dal_cv.sql` | Carica i **dati reali del CV** (15 progetti, 30 competenze, 7 voci di formazione, 2 casi di analisi) | Al posto di 03. Rieseguibile: ricarica tutto il portfolio |
+| `07_dati_dal_cv.sql` | Carica i **dati reali del CV** (15 progetti, 30 competenze, 7 voci di formazione, 2 casi di analisi) | Al posto di 03. Ricarica i dati del CV. Dopo 08 conserva i casi di analisi |
 
 **Ordine consigliato con i dati reali:** `01` → `02` → `07` → `04`.
 

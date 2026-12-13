@@ -36,7 +36,7 @@ GRID_WIDTH = 24
 
 
 def load_env():
-    env_file = ROOT / ".env"
+    env_file = Path(os.environ.get("REPORTING_ENV", ROOT / ".env"))
     if env_file.exists():
         for line in env_file.read_text(encoding="utf-8").splitlines():
             line = line.strip()
