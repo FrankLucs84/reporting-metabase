@@ -15,6 +15,7 @@ IF SCHEMA_ID(N'portfolio') IS NULL
     EXEC (N'CREATE SCHEMA portfolio');
 GO
 
+DROP VIEW  IF EXISTS portfolio.v_report_dashboard;
 DROP VIEW  IF EXISTS portfolio.v_progetto_kpi;
 DROP TABLE IF EXISTS portfolio.progetto_competenza;
 DROP TABLE IF EXISTS portfolio.progetto;

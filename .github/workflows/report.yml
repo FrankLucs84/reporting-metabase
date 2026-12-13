@@ -76,6 +76,8 @@ jobs:
       - name: Esegue ogni query del report Portfolio con l'utente in sola lettura
         run: |
           for f in report/portfolio/sql/sqlserver/*.sql; do
+            # La vista dei report viene installata dopo il caricamento del CV.
+            if [[ "$f" == */report_dashboard.sql ]]; then continue; fi
             echo "== $f"
             sed -e 's/{{approccio}}/1=1/g; s/{{stato}}/1=1/g; s/{{settore}}/1=1/g' "$f" > /tmp/q/query.sql
             docker cp /tmp/q/query.sql mssql:/tmp/query.sql
@@ -91,6 +93,10 @@ jobs:
       - name: Carica i dati reali dal CV e riesegue le query del Portfolio
         run: |
           $SQLCMD -U sa -P "$SA_PASSWORD" -i /repo/sqlserver/portfolio/07_dati_dal_cv.sql
+          for pass in 1 2; do
+            $SQLCMD -U sa -P "$SA_PASSWORD" -i /repo/sqlserver/portfolio/08_dashboard_pmo.sql
+          done
+          $SQLCMD -U sa -P "$SA_PASSWORD" -d PortfolioLab -Q "IF (SELECT COUNT(*) FROM portfolio.v_report_dashboard) <> 2 THROW 50000, 'Report PMO inattesi', 1"
           for f in report/portfolio/sql/sqlserver/*.sql; do
             sed -e 's/{{approccio}}/1=1/g; s/{{stato}}/1=1/g; s/{{settore}}/1=1/g' "$f" > /tmp/q/query.sql
             docker cp /tmp/q/query.sql mssql:/tmp/query.sql
